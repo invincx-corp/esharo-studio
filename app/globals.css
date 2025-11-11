@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background-rgb: 255, 255, 255; /* white */
+  --foreground-rgb: 0, 0, 0; /* black */
+  --color-primary: 234, 198, 27; /* yellow #eac61b */
+  --color-primary-light: 234, 198, 27;
+  --color-primary-dark: 234, 198, 27;
+  --color-accent: 234, 198, 27; /* yellow #eac61b */
+  --color-border: 245, 245, 245; /* light gray */
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%; /* #fff */
+    --foreground: 0 0% 0%;   /* #000 */
+    --primary: 48 82% 51%;   /* #eac61b */
+    --primary-foreground: 0 0% 0%;
+    --secondary: 48 82% 51%; /* #eac61b */
+    --secondary-foreground: 0 0% 0%;
+    --accent: 48 82% 51%;    /* #eac61b */
+    --accent-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;       /* #f5f5f5 */
+    --muted-foreground: 0 0% 40%;
+    --border: 0 0% 96%;      /* #f5f5f5 */
+    --input: 0 0% 96%;
+    --ring: 48 82% 51%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair leading-tight tracking-tight;
+  }
+  p, span, button, a, li, input, textarea, select {
+    @apply font-inter;
+  }
+}
+
+@layer components {
+  .modern-navbar {
+    @apply bg-black text-white shadow-premium sticky top-0 z-50;
+  }
+  .modern-button, .premium-button {
+    @apply bg-[#eac61b] text-black font-semibold rounded-full px-6 py-3 shadow-premium transition-all duration-200 hover:bg-[#eac61b] hover:shadow-premium-lg focus:outline-none focus:ring-2 focus:ring-[#eac61b];
+  }
+  .modern-card, .premium-card {
+    @apply bg-white rounded-lg transition-all duration-300;
+  }
+  .modern-card:hover, .premium-card:hover {
+    @apply transform scale-[1.02];
+  }
+  .modern-input {
+    @apply bg-white text-black border border-border rounded-lg px-4 py-2 transition-all duration-200 focus:border-[#eac61b] focus:ring-2 focus:ring-[#eac61b];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out;
+  }
+  
+  .animate-shimmer {
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+  
+  .mask-image-gradient {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  
+  .premium-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+  
+  .premium-shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+  
+  .premium-shadow-xl {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .premium-border {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+  }
+  
+  .premium-border-light {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .premium-border-dark {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.hover-scale {
+  transition: transform 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+.seasonal-slider {
+  scroll-snap-type: x mandatory;
+}
+
+.seasonal-slider > div {
+  scroll-snap-align: start;
+}
+
+.product-card {
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  @apply premium-shadow-lg;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.premium-card {
+  @apply bg-white rounded-lg premium-border premium-shadow transition-all duration-300;
+}
+
+.premium-card:hover {
+  @apply premium-shadow-lg;
+}
+
+.premium-button {
+  @apply px-6 py-3 rounded-full font-medium transition-all duration-300;
+}
+
+.premium-button:hover {
+  @apply premium-shadow;
+}
+
+.premium-input {
+  @apply px-4 py-2 rounded-lg premium-border transition-all duration-300;
+}
+
+.premium-input:focus {
+  @apply premium-border-dark outline-none;
+}
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

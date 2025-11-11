@@ -1,0 +1,205 @@
+"use client";
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from '@/components/ui/separator';
+import { formatPrice } from '@/lib/utils';
+import { toast } from '@/components/ui/use-toast';
+import { Loader2 } from 'lucide-react';
+
+interface PaymentMethodProps {
+  amount: number;
+  isProcessing: boolean;
+  setIsProcessing: (isProcessing: boolean) => void;
+  customerEmail: string;
+  shippingInfo: any;
+}
+
+export default function PaymentMethod({ 
+  amount, 
+  isProcessing, 
+  setIsProcessing,
+  customerEmail,
+  shippingInfo
+}: PaymentMethodProps) {
+  const router = useRouter();
+  const stripe = useStripe();
+  const elements = useElements();
+  const [cardError, setCardError] = useState<string | null>(null);
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    if (!stripe || !elements) {
+      // Stripe.js has not loaded yet
+      return;
+    }
+
+    setIsProcessing(true);
+    setCardError(null);
+
+    try {
+      // Create a payment intent on the server
+      const response = await fetch('/api/create-payment-intent', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          amount: Math.round(amount * 100), // Convert to cents
+          email: customerEmail,
+          shippingDetails: {
+            name: `${shippingInfo.firstName} ${shippingInfo.lastName}`,
+            address: {
+              line1: shippingInfo.address,
+              city: shippingInfo.city,
+              state: shippingInfo.state,
+              postal_code: shippingInfo.zipCode,
+              country: shippingInfo.country,
+            },
+          }
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create payment intent');
+      }
+
+      const { clientSecret, orderId } = await response.json();
+
+      // Confirm the payment
+      const cardElement = elements.getElement(CardElement);
+      if (!cardElement) {
+        throw new Error('Card Element not found');
+      }
+
+      const { error, paymentIntent } = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: cardElement,
+          billing_details: {
+            name: `${shippingInfo.firstName} ${shippingInfo.lastName}`,
+            email: customerEmail,
+            phone: shippingInfo.phone,
+            address: {
+              line1: shippingInfo.address,
+              city: shippingInfo.city,
+              state: shippingInfo.state,
+              postal_code: shippingInfo.zipCode,
+              country: shippingInfo.country,
+            },
+          },
+        },
+      });
+
+      if (error) {
+        throw new Error(error.message || 'Payment failed');
+      }
+
+      if (paymentIntent.status === 'succeeded') {
+        // Payment successful, redirect to success page
+        router.push(`/checkout/success?order_id=${orderId}&session_id=${paymentIntent.id}`);
+      } else {
+        throw new Error('Payment status: ' + paymentIntent.status);
+      }
+    } catch (error: any) {
+      console.error('Payment error:', error);
+      setCardError(error.message || 'An error occurred with your payment');
+      
+      toast.error(`Payment Failed: ${error.message || 'An error occurred with your payment'}`);
+      
+      setIsProcessing(false);
+    }
+  };
+
+  // For demo only: Bypass payment and redirect to success page
+  const handleDemoCheckout = () => {
+    setIsProcessing(true);
+    // Simulate payment processing
+    setTimeout(() => {
+      const mockOrderId = `ORD-${Math.floor(Math.random() * 10000000)}`;
+      router.push(`/checkout/success?order_id=${mockOrderId}`);
+    }, 1500);
+  };
+  
+  const cardElementOptions = {
+    style: {
+      base: {
+        fontSize: '16px',
+        color: '#32325d',
+        '::placeholder': {
+          color: '#aab7c4',
+        },
+      },
+      invalid: {
+        color: '#fa755a',
+        iconColor: '#fa755a',
+      },
+    },
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Payment Method</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-4">
+            <label className="block text-sm font-medium mb-1">
+              Card Information
+            </label>
+            <div className="border rounded-md p-3">
+              <CardElement options={cardElementOptions} />
+            </div>
+            {cardError && (
+              <p className="text-sm text-destructive mt-1">{cardError}</p>
+            )}
+          </div>
+          
+          <Separator className="my-6" />
+          
+          <div className="space-y-4">
+            <div className="flex justify-between font-medium">
+              <span>Total Payment:</span>
+              <span className="text-xl">{formatPrice(amount)}</span>
+            </div>
+            
+            <Button 
+              type="submit" 
+              className="w-full" 
+              size="lg"
+              disabled={!stripe || isProcessing}
+            >
+              {isProcessing ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Processing...
+                </>
+              ) : (
+                `Pay ${formatPrice(amount)}`
+              )}
+            </Button>
+            
+            {/* Demo-only button for bypassing actual payment */}
+            <Button 
+              type="button" 
+              variant="outline"
+              className="w-full" 
+              onClick={handleDemoCheckout}
+              disabled={isProcessing}
+            >
+              Demo Checkout (Skip Payment)
+            </Button>
+            
+            <p className="text-xs text-muted-foreground text-center mt-4">
+              Your payment information is encrypted and secure. We never store your full card details.
+            </p>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
