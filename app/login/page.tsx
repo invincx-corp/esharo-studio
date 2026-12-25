@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/providers/auth-provider';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -27,15 +28,19 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <form onSubmit={handleSubmit} className="bg-white border-4 border-black rounded-xl p-8 w-full max-w-md space-y-4">
-        <h1 className="text-2xl font-bold mb-4">Login</h1>
-        <Input name="email" placeholder="Email" value={form.email} onChange={handleChange} />
-        <Input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} />
-        {error && <div className="text-red-600 text-sm">{error}</div>}
-        <Button type="submit" className="w-full">Login</Button>
-        <div className="text-sm mt-2">Don't have an account? <a href="/register" className="text-blue-600 underline">Register</a></div>
+    <div className="min-h-screen flex items-center justify-center p-3 xs:p-4 bg-[#FFF7F0] pt-24 pb-12 overflow-x-hidden">
+      <form onSubmit={handleSubmit} className="bg-white border-3 sm:border-4 border-black rounded-xl sm:rounded-2xl p-4 xs:p-6 sm:p-8 w-full max-w-md space-y-3 sm:space-y-4 shadow-[5px_5px_0_0_#000] sm:shadow-[8px_8px_0_0_#000]">
+        <h1 className="text-xl sm:text-2xl font-black mb-2 sm:mb-4">Login</h1>
+        <Input name="email" placeholder="Email" value={form.email} onChange={handleChange} className="text-xs sm:text-sm h-10" />
+        <Input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} className="text-xs sm:text-sm h-10" />
+        {error && <div className="text-red-600 text-xs sm:text-sm">{error}</div>}
+        <Button type="submit" className="w-full bg-[#FFD93D] text-black font-black border-2 border-black shadow-[3px_3px_0_0_#000] text-xs sm:text-base py-2.5 sm:py-3 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+          Login
+        </Button>
+        <div className="text-xs sm:text-sm mt-2 text-center text-black/70">
+          Don't have an account? <Link href="/register" className="text-blue-600 underline font-bold">Register</Link>
+        </div>
       </form>
     </div>
   );
-} 
+}

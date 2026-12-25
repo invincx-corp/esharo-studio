@@ -113,8 +113,8 @@ export function LoadingProvider({ children }: { children: React.ReactNode }) {
 
   // Instrument global fetch to reflect any client-side network activity
   useEffect(() => {
-    if (typeof window === 'undefined' || (window as any).__velinFetchPatched) return;
-    (window as any).__velinFetchPatched = true;
+    if (typeof window === 'undefined' || (window as any).__esharoFetchPatched) return;
+    (window as any).__esharoFetchPatched = true;
 
     originalFetchRef.current = window.fetch.bind(window);
 
@@ -136,7 +136,7 @@ export function LoadingProvider({ children }: { children: React.ReactNode }) {
       if (originalFetchRef.current) {
         window.fetch = originalFetchRef.current as any;
         originalFetchRef.current = null;
-        (window as any).__velinFetchPatched = false;
+        (window as any).__esharoFetchPatched = false;
       }
     };
   }, [startLoading, stopLoading]);

@@ -25,15 +25,43 @@ const config: Config = {
         background: '#ffffff',
         foreground: '#000000',
         primary: {
-          DEFAULT: '#eac61b',
+          DEFAULT: '#eac61b', // Marigold Yellow
+          sunshine: '#FFD93D', // Sunshine Yellow
+          lime: '#A3E635',     // Electric Lime
           light: '#f3d84d',
           dark: '#d1b218',
+        },
+        secondary: {
+          DEFAULT: '#FF5A5F', // Esharo Coral Red
+          crimson: '#E74C3C',
+          coral: '#FF6B6B',
+        },
+        tertiary: {
+          DEFAULT: '#000000', // Obsidian Black
+          charcoal: '#222222',
+          peach: '#FFE5D4',   // Soft Peach Apricot
+          cream: '#FFF7F0',   // Warm Linen Cream
+          ecru: '#F9F6F1',    // Oatmeal Ecru
+          sand: '#ECDBBA',    // Khadi Sand
+          sage: '#D8D9CF',    // Muted Linen Sage
+          weathered: '#D7CCC8',
+          offwhite: '#F5F5F5',
+          white: '#ffffff',
+        },
+        accent: {
+          DEFAULT: '#4ECDC4', // Neo Mint / Turquoise
+          purple: '#8E44AD',
+          green: '#27AE60',
+          blue: '#4A90E2',
+          indigo: '#1565C0',
+          ice: '#E3F6FF',
+          olive: '#414535',
+          earth: '#8D6E63',
         },
         text: '#000000',
         border: '#f5f5f5',
         muted: '#f5f5f5',
         card: '#ffffff',
-        accent: '#eac61b',
         button: '#eac61b',
       },
       spacing: {

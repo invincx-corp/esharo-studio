@@ -90,11 +90,11 @@ export function ProductFilters({
   return (
     <div
       className={cn(
-        "fixed inset-y-0 left-0 w-80 bg-white border-r-4 border-black shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] transform transition-transform duration-300 z-50",
+        "fixed inset-y-0 left-0 w-[calc(100vw-20px)] max-w-xs sm:w-80 bg-white border-r-3 sm:border-r-4 border-black shadow-[6px_0px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] transform transition-transform duration-300 z-50",
         showFilters ? "translate-x-0" : "-translate-x-full"
       )}
     >
-      <div className="p-6 h-full flex flex-col">
+      <div className="p-4 sm:p-6 h-full flex flex-col">
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-black">Filters</h2>
           <Button

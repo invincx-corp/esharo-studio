@@ -34,7 +34,6 @@ export default function PaymentMethod({
     event.preventDefault();
 
     if (!stripe || !elements) {
-      // Stripe.js has not loaded yet
       return;
     }
 
@@ -42,14 +41,13 @@ export default function PaymentMethod({
     setCardError(null);
 
     try {
-      // Create a payment intent on the server
       const response = await fetch('/api/create-payment-intent', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({ 
-          amount: Math.round(amount * 100), // Convert to cents
+          amount: Math.round(amount * 100),
           email: customerEmail,
           shippingDetails: {
             name: `${shippingInfo.firstName} ${shippingInfo.lastName}`,
@@ -70,7 +68,6 @@ export default function PaymentMethod({
 
       const { clientSecret, orderId } = await response.json();
 
-      // Confirm the payment
       const cardElement = elements.getElement(CardElement);
       if (!cardElement) {
         throw new Error('Card Element not found');
@@ -99,7 +96,6 @@ export default function PaymentMethod({
       }
 
       if (paymentIntent.status === 'succeeded') {
-        // Payment successful, redirect to success page
         router.push(`/checkout/success?order_id=${orderId}&session_id=${paymentIntent.id}`);
       } else {
         throw new Error('Payment status: ' + paymentIntent.status);
@@ -107,17 +103,13 @@ export default function PaymentMethod({
     } catch (error: any) {
       console.error('Payment error:', error);
       setCardError(error.message || 'An error occurred with your payment');
-      
       toast.error(`Payment Failed: ${error.message || 'An error occurred with your payment'}`);
-      
       setIsProcessing(false);
     }
   };
 
-  // For demo only: Bypass payment and redirect to success page
   const handleDemoCheckout = () => {
     setIsProcessing(true);
-    // Simulate payment processing
     setTimeout(() => {
       const mockOrderId = `ORD-${Math.floor(Math.random() * 10000000)}`;
       router.push(`/checkout/success?order_id=${mockOrderId}`);
@@ -127,7 +119,7 @@ export default function PaymentMethod({
   const cardElementOptions = {
     style: {
       base: {
-        fontSize: '16px',
+        fontSize: '14px',
         color: '#32325d',
         '::placeholder': {
           color: '#aab7c4',
@@ -141,35 +133,35 @@ export default function PaymentMethod({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Payment Method</CardTitle>
+    <Card className="border-3 sm:border-4 border-black rounded-xl sm:rounded-2xl shadow-[5px_5px_0_0_#000] sm:shadow-[8px_8px_0_0_#000]">
+      <CardHeader className="p-3.5 xs:p-5 sm:p-6 pb-2 sm:pb-4">
+        <CardTitle className="text-lg sm:text-xl font-bold">Payment Method</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-3.5 xs:p-5 sm:p-6 pt-0 sm:pt-0">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-4">
-            <label className="block text-sm font-medium mb-1">
+          <div className="space-y-2">
+            <label className="block text-xs sm:text-sm font-medium">
               Card Information
             </label>
-            <div className="border rounded-md p-3">
+            <div className="border-2 border-black rounded-lg p-2.5 sm:p-3 bg-white">
               <CardElement options={cardElementOptions} />
             </div>
             {cardError && (
-              <p className="text-sm text-destructive mt-1">{cardError}</p>
+              <p className="text-xs sm:text-sm text-destructive mt-1">{cardError}</p>
             )}
           </div>
           
-          <Separator className="my-6" />
+          <Separator className="my-4 border-black" />
           
-          <div className="space-y-4">
-            <div className="flex justify-between font-medium">
+          <div className="space-y-3 sm:space-y-4">
+            <div className="flex justify-between font-medium items-center text-sm sm:text-base">
               <span>Total Payment:</span>
-              <span className="text-xl">{formatPrice(amount)}</span>
+              <span className="text-base sm:text-xl font-bold">{formatPrice(amount)}</span>
             </div>
             
             <Button 
               type="submit" 
-              className="w-full" 
+              className="w-full text-xs sm:text-base py-2.5 sm:py-3 bg-black text-white border-2 border-black shadow-[3px_3px_0_0_#000] hover:bg-blue-700 hover:shadow-none" 
               size="lg"
               disabled={!stripe || isProcessing}
             >
@@ -183,18 +175,17 @@ export default function PaymentMethod({
               )}
             </Button>
             
-            {/* Demo-only button for bypassing actual payment */}
             <Button 
               type="button" 
               variant="outline"
-              className="w-full" 
+              className="w-full text-xs sm:text-sm py-2 sm:py-2.5 border-2 border-black shadow-[2px_2px_0_0_#000] hover:bg-yellow-100 hover:shadow-none font-bold" 
               onClick={handleDemoCheckout}
               disabled={isProcessing}
             >
               Demo Checkout (Skip Payment)
             </Button>
             
-            <p className="text-xs text-muted-foreground text-center mt-4">
+            <p className="text-[10px] sm:text-xs text-muted-foreground text-center mt-3 leading-relaxed">
               Your payment information is encrypted and secure. We never store your full card details.
             </p>
           </div>

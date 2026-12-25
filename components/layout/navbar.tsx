@@ -31,8 +31,8 @@ const routes = [
     href: '/categories/dungarees',
   },
   {
-    label: 'Medieval Khadi',
-    href: '/categories/medieval-khadi',
+    label: 'Medieval Shirts',
+    href: '/categories/medieval-shirts',
   },
   {
     label: 'Baggy Pants',
@@ -72,25 +72,28 @@ export default function Navbar() {
       "bg-[#FFE5D4] sticky top-0 z-50 border-b-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
       isScrolled ? "shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]" : ""
     )}>
-      <div className="container mx-auto px-6 md:px-8 lg:px-12">
-        <div className="flex items-center h-20">
-          <Link href="/" className="flex items-center group">
-            <Image
-              src="/images/velin-logo.png"
-              alt="Velin Casuals"
-              width={120}
-              height={40}
-              className="h-10 w-auto bg-transparent"
-            />
+      <div className="container mx-auto px-2.5 sm:px-6 md:px-8 lg:px-12">
+        <div className="flex items-center justify-between h-16 sm:h-20">
+          <Link href="/" className="flex items-center group flex-shrink-0">
+            <div className="relative h-8 xs:h-10 sm:h-12 w-28 xs:w-36 sm:w-44">
+              <Image
+                src="/images/esharo-logo-nav.png"
+                alt="Esharo"
+                fill
+                priority
+                sizes="(max-width: 640px) 144px, 176px"
+                className="object-contain object-left"
+              />
+            </div>
           </Link>
-          <nav className="hidden lg:flex flex-1 justify-center items-center space-x-4">
+          <nav className="hidden lg:flex flex-1 justify-center items-center space-x-1.5 xl:space-x-3 px-2">
             {routes.map((route) => (
               <Link 
                 key={route.href} 
                 href={route.href}
                 className={cn(
-                  "text-sm font-black transition-all relative group px-2 py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none",
-                  pathname === route.href ? "bg-[#FF5A5F] text-white" : "bg-white text-black hover:bg-[#FF5A5F] hover:text-white"
+                  "text-xs xl:text-sm font-black transition-all relative group px-2 py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none whitespace-nowrap",
+                  pathname === route.href ? "bg-[#FFD93D] text-black" : "bg-white text-black hover:bg-[#FFD93D] hover:text-black"
                 )}
               >
                 {route.label}
@@ -99,18 +102,18 @@ export default function Navbar() {
           </nav>
 
           {/* Wishlist, Cart, and Auth Icons Group */}
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-1 sm:space-x-2">
             {/* Wishlist Icon */}
-            <Link href="/wishlist" className="p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FF5A5F] hover:text-white flex items-center justify-center">
-              <Heart className="w-5 h-5" />
+            <Link href="/wishlist" className="p-1.5 sm:p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD93D] hover:text-black flex items-center justify-center">
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5" />
             </Link>
             {/* Cart Icon */}
             <button
               aria-label="Cart"
               onClick={() => setIsMiniCartOpen(true)}
-              className="relative p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FF5A5F] hover:text-white flex items-center justify-center"
+              className="relative p-1.5 sm:p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD93D] hover:text-black flex items-center justify-center"
             >
-              <ShoppingBag className="w-5 h-5" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               {totalItems > 0 && (
                 <span className="absolute -top-1 -right-1 bg-black text-white text-[10px] font-bold rounded-full h-4 min-w-4 px-1 flex items-center justify-center border border-white">
                   {totalItems}
@@ -137,7 +140,7 @@ export default function Navbar() {
               <>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link href="/login" className="ml-2 p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FF5A5F] hover:text-white flex items-center justify-center">
+                    <Link href="/login" className="ml-2 p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD93D] hover:text-black flex items-center justify-center">
                       <User className="w-5 h-5" />
                     </Link>
                   </TooltipTrigger>
@@ -147,7 +150,7 @@ export default function Navbar() {
                 </Tooltip>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link href="/register" className="ml-2 p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FF5A5F] hover:text-white flex items-center justify-center">
+                    <Link href="/register" className="ml-2 p-2 rounded-full border-2 border-black bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD93D] hover:text-black flex items-center justify-center">
                       <UserPlus className="w-5 h-5" />
                     </Link>
                   </TooltipTrigger>
@@ -164,15 +167,25 @@ export default function Navbar() {
               <Button 
                 variant="ghost" 
                 size="icon" 
-                className="lg:hidden bg-white text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+                className="lg:hidden ml-1 p-1.5 sm:p-2 h-8 w-8 sm:h-10 sm:w-10 bg-white text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none flex items-center justify-center"
               >
-                <Menu className="h-5 w-5" />
+                <Menu className="h-4 w-4 sm:h-5 sm:w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-[#FFE5D4] border-l-4 border-black">
+            <SheetContent side="right" className="w-[85vw] max-w-[320px] bg-[#FFE5D4] border-l-4 border-black p-4 sm:p-6">
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center py-4">
-                  <h2 className="text-xl font-black text-black">Menu</h2>
+                  <Link href="/" className="flex items-center">
+                    <div className="relative h-9 w-32">
+                      <Image
+                        src="/images/esharo-logo-nav.png"
+                        alt="Esharo"
+                        fill
+                        sizes="128px"
+                        className="object-contain object-left"
+                      />
+                    </div>
+                  </Link>
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon" className="bg-white text-black border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
                       <X className="h-5 w-5" />
@@ -187,7 +200,7 @@ export default function Navbar() {
                       href={route.href}
                       className={cn(
                         "text-base font-black transition-all px-2 py-1 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none",
-                        pathname === route.href ? "bg-[#FF5A5F] text-white" : "bg-white text-black hover:bg-[#FF5A5F] hover:text-white"
+                        pathname === route.href ? "bg-[#FFD93D] text-black" : "bg-white text-black hover:bg-[#FFD93D] hover:text-black"
                       )}
                     >
                       {route.label}
@@ -197,7 +210,7 @@ export default function Navbar() {
                 
                 <div className="mt-auto pt-6">
                   <div className="flex justify-between items-center">
-                    <p className="text-sm text-black/60">© 2025 Velin Casuals</p>
+                    <p className="text-sm text-black/60">© 2025 Esharo</p>
                   </div>
                 </div>
               </div>

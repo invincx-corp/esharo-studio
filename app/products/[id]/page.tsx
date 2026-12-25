@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getProductById, getProductsByCategory } from '@/lib/data';
+import { getProductById, getProductsByCategory, products as allProductsData } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { formatPrice, getDiscountedPrice, getSeasonColorClass, cn } from '@/lib/utils';
 import ProductActions from '@/components/products/product-actions';
@@ -15,11 +15,7 @@ import RelatedSections from '@/components/products/related-sections';
 
 // Add generateStaticParams function
 export function generateStaticParams() {
-  const hoodies = getProductsByCategory('hoodies');
-  const cargos = getProductsByCategory('cargos');
-  const allProducts = [...hoodies, ...cargos];
-  
-  return allProducts.map((product) => ({
+  return allProductsData.map((product) => ({
     id: product.id
   }));
 }
@@ -31,64 +27,57 @@ export default function ProductPage({ params }: { params: { id: string } }) {
     notFound();
   }
 
-  // Mock data for related sections
-  const recentlyViewed = [
-    getProductById('adaptive-cargo-pants'),
-    getProductById('khadi-essential-cargos'),
-    getProductById('utility-cargo-pants'),
-  ].filter((p): p is NonNullable<typeof p> => p !== undefined);
+  // Dynamic recommendations based on category
+  const categoryPeers = getProductsByCategory(product.category).filter(p => p.id !== product.id);
+  const recentlyViewed = categoryPeers.slice(0, 3);
+  const completeTheLook = categoryPeers.slice(3, 5);
 
-  const completeTheLook = [
-    getProductById('adaptive-cargo-pants'),
-    getProductById('khadi-essential-cargos'),
-  ].filter((p): p is NonNullable<typeof p> => p !== undefined);
-
-  const sizeGuideCategory = product.category === 'hoodies' || product.category === 'cargos' ? product.category : 'hoodies';
+  const sizeGuideCategory = product.category === 'cargos' || product.category === 'baggy-pants' || product.category === 'dungarees' ? 'cargos' : 'hoodies';
 
   return (
-    <div className="min-h-screen bg-[#f9f6f1] pt-28 pb-16">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+    <div className="min-h-screen bg-[#f9f6f1] pt-20 xs:pt-24 sm:pt-28 pb-12 sm:pb-16 overflow-x-hidden">
+      <div className="container mx-auto px-2.5 xs:px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 mb-10 sm:mb-16 items-start">
           {/* Product Gallery */}
-          <div className="bg-white p-6 rounded-lg border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+          <div className="bg-white p-3.5 xs:p-5 sm:p-6 rounded-xl sm:rounded-lg border-3 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
             <ProductImageGallery images={product.images} name={product.name} />
           </div>
 
-          {/* Product Info */}
-          <div className="space-y-8">
-            <div className="bg-white p-6 rounded-lg border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-              <div className="flex items-center gap-4 mb-4">
+          {/* Product Info - Side Panel with Independent Scroll */}
+          <div className="space-y-6 sm:space-y-8 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto pr-1">
+            <div className="bg-white p-3.5 xs:p-5 sm:p-6 rounded-xl sm:rounded-lg border-3 sm:border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-3 sm:mb-4">
                 {product.new && (
-                  <Badge className="bg-[#eac61b] text-black">New Arrival</Badge>
+                  <Badge className="bg-[#eac61b] text-black text-xs">New Arrival</Badge>
                 )}
                 {product.bestSeller && (
-                  <Badge className="bg-black text-white">Best Seller</Badge>
+                  <Badge className="bg-black text-white text-xs">Best Seller</Badge>
                 )}
                 {product.discount && (
-                  <Badge className="bg-[#FF5A5F] text-white">
+                  <Badge className="bg-[#FF5A5F] text-white text-xs">
                     {product.discount}% OFF
                   </Badge>
                 )}
               </div>
 
-              <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
+              <h1 className="text-xl xs:text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 break-words">{product.name}</h1>
               
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                 {product.discount ? (
                   <>
-                    <span className="text-2xl font-bold">
+                    <span className="text-xl xs:text-2xl font-bold">
                       {formatPrice(getDiscountedPrice(product.price, product.discount))}
                     </span>
-                    <span className="text-lg text-gray-500 line-through">
+                    <span className="text-sm xs:text-base sm:text-lg text-gray-500 line-through">
                       {formatPrice(product.price)}
                     </span>
                   </>
                 ) : (
-                  <span className="text-2xl font-bold">{formatPrice(product.price)}</span>
+                  <span className="text-xl xs:text-2xl font-bold">{formatPrice(product.price)}</span>
                 )}
               </div>
 
-              <p className="text-gray-700 mb-8">{product.shortDescription}</p>
+              <p className="text-xs xs:text-sm sm:text-base text-gray-700 mb-6 sm:mb-8 leading-relaxed">{product.shortDescription}</p>
 
               <ProductActions product={product} />
             </div>
@@ -98,7 +87,7 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         </div>
 
         {/* Product Information Tabs */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <ProductInfo
             description={product.description}
             material={product.fabric}
@@ -107,17 +96,17 @@ export default function ProductPage({ params }: { params: { id: string } }) {
         </div>
 
         {/* Seasonal Styling */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <SeasonalStyling productId={product.id} />
         </div>
 
         {/* Customer Reviews */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <ProductReviews productId={product.id} />
         </div>
 
         {/* Related Sections */}
-        <div className="mb-16">
+        <div className="mb-10 sm:mb-16">
           <RelatedSections
             recentlyViewed={recentlyViewed}
             completeTheLook={completeTheLook}

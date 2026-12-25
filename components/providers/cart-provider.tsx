@@ -36,7 +36,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     setMounted(true);
     // Try to load cart from localStorage
-    const savedCart = localStorage.getItem('velinCart');
+    const savedCart = localStorage.getItem('esharoCart');
     if (savedCart) {
       try {
         setItems(JSON.parse(savedCart));
@@ -49,7 +49,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   // Save cart to localStorage whenever it changes
   useEffect(() => {
     if (mounted) {
-      localStorage.setItem('velinCart', JSON.stringify(items));
+      localStorage.setItem('esharoCart', JSON.stringify(items));
     }
   }, [items, mounted]);
 

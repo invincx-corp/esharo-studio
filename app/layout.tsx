@@ -16,21 +16,23 @@ const playfair = Playfair_Display({
   subsets: ['latin'],
   variable: '--font-playfair',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
 const inter = Inter({ 
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
-  title: 'Velin Casuals - One Fit for All Seasons',
+  title: 'Esharo - One Fit for All Seasons',
   description: 'Unisex hoodies and cargos, reimagined for the new generation of creators, dreamers, and rule-breakers.',
   icons: {
-    icon: '/images/favicon.png',
-    shortcut: '/images/favicon.png',
-    apple: '/images/favicon.png',
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
   },
 };
 

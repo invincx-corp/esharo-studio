@@ -44,8 +44,8 @@ export default function CheckoutPage() {
       router.push('/cart');
     }
     
-    // Calculate shipping cost based on total (free shipping over $150)
-    setShippingCost(subtotal > 150 ? 0 : 12.99);
+    // Calculate shipping cost based on total (free shipping over ₹1,999)
+    setShippingCost(subtotal > 1999 ? 0 : 199);
   }, [items, subtotal, router]);
 
   const handleShippingInfoChange = (newInfo: Partial<typeof shippingInfo>) => {
@@ -72,33 +72,33 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-16 bg-white">
-      <div className="container mx-auto px-4 max-w-6xl">
-        <div className="mb-6">
-          <Link href="/cart" className="inline-flex items-center text-sm text-muted-foreground hover:text-blue-700 transition-colors font-bold">
-            <ArrowLeft className="mr-1 h-4 w-4" />
+    <div className="min-h-screen pt-20 xs:pt-24 sm:pt-28 pb-12 sm:pb-16 bg-white overflow-x-hidden">
+      <div className="container mx-auto px-2.5 xs:px-4 max-w-6xl">
+        <div className="mb-4 sm:mb-6">
+          <Link href="/cart" className="inline-flex items-center text-xs sm:text-sm text-muted-foreground hover:text-blue-700 transition-colors font-bold">
+            <ArrowLeft className="mr-1 h-3.5 w-3.5 sm:h-4 sm:w-4" />
             Back to Cart
           </Link>
         </div>
-        <h1 className="text-3xl md:text-4xl font-playfair font-black mb-6 text-center border-b-4 border-black pb-4">Checkout</h1>
+        <h1 className="text-2xl xs:text-3xl sm:text-4xl font-playfair font-black mb-4 sm:mb-6 text-center border-b-3 sm:border-b-4 border-black pb-3 sm:pb-4">Checkout</h1>
         <CheckoutSteps currentStep={currentStep} />
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 sm:mt-8">
           <div className="lg:col-span-8">
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {currentStep === 1 ? (
                 <CheckoutForm 
                   shippingInfo={shippingInfo} 
                   onShippingInfoChange={handleShippingInfoChange} 
                 />
               ) : (
-                <div className="space-y-6">
-                  <div className="bg-[#E3F6FF] p-4 rounded-xl border-2 border-black mb-6">
-                    <h3 className="font-bold mb-2">Shipping Information</h3>
-                    <p>
+                <div className="space-y-4 sm:space-y-6">
+                  <div className="bg-[#E3F6FF] p-3.5 xs:p-5 sm:p-6 rounded-xl sm:rounded-2xl border-2 sm:border-3 border-black mb-4 sm:mb-6">
+                    <h3 className="font-bold text-sm sm:text-base mb-1.5 sm:mb-2">Shipping Information</h3>
+                    <p className="text-xs sm:text-sm leading-relaxed">
                       {shippingInfo.firstName} {shippingInfo.lastName}, {shippingInfo.address}, {shippingInfo.city}, {shippingInfo.state} {shippingInfo.zipCode}, {shippingInfo.country}
                     </p>
-                    <p className="mt-1 text-sm text-muted-foreground">{shippingInfo.email} | {shippingInfo.phone}</p>
-                    <Button variant="link" className="text-sm p-0 h-auto mt-1 font-bold text-blue-700" onClick={handleBackToShipping}>
+                    <p className="mt-1 text-xs text-muted-foreground break-all">{shippingInfo.email} | {shippingInfo.phone}</p>
+                    <Button variant="link" className="text-xs sm:text-sm p-0 h-auto mt-2 font-bold text-blue-700" onClick={handleBackToShipping}>
                       Edit
                     </Button>
                   </div>
@@ -115,7 +115,7 @@ export default function CheckoutPage() {
               )}
               {currentStep === 1 && (
                 <div className="flex justify-end">
-                  <Button size="lg" className="bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-blue-700 hover:text-white hover:shadow-none font-black" onClick={handleContinueToPayment}>
+                  <Button size="lg" className="w-full sm:w-auto bg-black text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-blue-700 hover:text-white hover:shadow-none font-black text-xs sm:text-base py-3 sm:py-4 px-4 sm:px-6" onClick={handleContinueToPayment}>
                     Continue to Payment
                   </Button>
                 </div>

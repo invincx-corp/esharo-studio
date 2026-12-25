@@ -1,6 +1,9 @@
 "use client";
 
+import ArchivedSmartFeatureCards from '@/components/products/archived-smart-feature-cards';
+
 import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { cn, formatPrice, getDiscountedPrice } from '@/lib/utils';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
@@ -63,6 +66,8 @@ export default function CategoryPageClient({
   const [selectedPriceRanges, setSelectedPriceRanges] = useState<string[]>([]);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [quickViewProduct, setQuickViewProduct] = useState<any | null>(null);
+  const [quickViewGender, setQuickViewGender] = useState<'men' | 'women'>('men');
+  const [quickViewSize, setQuickViewSize] = useState<string>('');
   const [wishlist, setWishlist] = useState<string[]>([]);
   const [cart, setCart] = useState<{ id: string; name: string; price: number; image: string; qty: number }[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -193,7 +198,13 @@ export default function CategoryPageClient({
     
     let filtered = productsToShow.filter(product => {
       // Early return for category mismatch
-      if (category !== 'all' && product.category !== category) return false;
+      if (category !== 'all') {
+        if (category === 'medieval-khadi' || category === 'medieval-shirts' || category === 'shirts') {
+          if (product.category !== 'medieval-shirts' && product.category !== 'shirts') return false;
+        } else if (product.category !== category) {
+          return false;
+        }
+      }
       
       // Early return for size mismatch
       if (selectedSize && !product.sizes.includes(selectedSize)) return false;
@@ -530,7 +541,7 @@ export default function CategoryPageClient({
             product: {
               id: '11',
               name: 'Urban Hoodie',
-              price: 89.99,
+              price: 3499,
               images: ['https://images.unsplash.com/photo-1503342217505-b0a15ec3261c'],
               discount: 0
             },
@@ -541,7 +552,7 @@ export default function CategoryPageClient({
             product: {
               id: '12',
               name: 'Classic White Sneakers',
-              price: 79.99,
+              price: 2999,
               images: ['https://images.unsplash.com/photo-1515378791036-0648a3ef77b2'],
               discount: 10
             },
@@ -552,7 +563,7 @@ export default function CategoryPageClient({
             product: {
               id: '13',
               name: 'Graphic Tee',
-              price: 39.99,
+              price: 1499,
               images: ['https://images.unsplash.com/photo-1515378791036-0648a3ef77b2'],
               discount: 0
             },
@@ -577,84 +588,84 @@ export default function CategoryPageClient({
       )}
       <div className="min-h-screen bg-[#f6f4ef]">
         {/* Announcement Bar */}
-        <div className="w-full bg-black text-white text-xs font-bold flex justify-center items-center py-2 border-b-4 border-black">
-          <span className="mx-4">Free shipping over $85 worldwide</span>
-          <span className="mx-4">|</span>
-          <span className="mx-4">Free shipping over $85 worldwide</span>
-          <span className="mx-4">|</span>
-          <span className="mx-4">Free shipping over $85 worldwide</span>
+        <div className="w-full bg-black text-white text-[11px] sm:text-xs font-bold flex justify-center items-center py-2 border-b-3 sm:border-b-4 border-black px-2 text-center">
+          <span className="truncate">Free shipping over ₹1,999 worldwide</span>
+          <span className="hidden sm:inline mx-4">|</span>
+          <span className="hidden sm:inline">Free shipping over ₹1,999 worldwide</span>
+          <span className="hidden md:inline mx-4">|</span>
+          <span className="hidden md:inline">Free shipping over ₹1,999 worldwide</span>
         </div>
 
         {/* Hero Header */}
-        <div className="relative bg-[#f6f4ef] py-16 overflow-hidden">
+        <div className="relative bg-[#f6f4ef] py-8 sm:py-16 overflow-hidden">
           {/* Decorative Elements */}
-          <div className="absolute top-0 left-0 w-32 h-32 bg-lime-400 border-4 border-black transform -translate-x-1/2 -translate-y-1/2 rotate-12"></div>
-          <div className="absolute bottom-0 right-0 w-24 h-24 bg-yellow-300 border-4 border-black transform translate-x-1/2 translate-y-1/2 -rotate-12"></div>
+          <div className="absolute top-0 left-0 w-24 sm:w-32 h-24 sm:h-32 bg-lime-400 border-3 sm:border-4 border-black transform -translate-x-1/2 -translate-y-1/2 rotate-12"></div>
+          <div className="absolute bottom-0 right-0 w-16 sm:w-24 h-16 sm:h-24 bg-yellow-300 border-3 sm:border-4 border-black transform translate-x-1/2 translate-y-1/2 -rotate-12"></div>
           
-          <div className="container mx-auto px-4 relative z-10">
+          <div className="container mx-auto px-2.5 xs:px-4 sm:px-6 relative z-10">
             <div className="max-w-4xl mx-auto">
               {/* Main Title */}
-              <h1 className="text-6xl md:text-7xl font-black mb-6 tracking-tight text-black leading-none">
+              <h1 className="text-3xl xs:text-4xl sm:text-6xl md:text-7xl font-black mb-3 sm:mb-6 tracking-tight text-black leading-none break-words">
                 {categoryTitle}
               </h1>
 
               {/* Description */}
-              <p className="text-xl md:text-2xl text-gray-800 mb-8 max-w-2xl">
+              <p className="text-sm xs:text-base sm:text-xl md:text-2xl text-gray-800 mb-6 sm:mb-8 max-w-2xl">
                 {categoryDescription}
               </p>
 
               {/* Stats Bar */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                <div className="bg-white border-4 border-black p-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="text-3xl font-black text-black">{filteredProducts.length}</div>
-                  <div className="text-sm font-bold text-gray-600">Products</div>
-              </div>
-                <div className="bg-white border-4 border-black p-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="text-3xl font-black text-black">{filteredProducts.filter(p => p.discount && p.discount > 0).length}</div>
-                  <div className="text-sm font-bold text-gray-600">On Sale</div>
-              </div>
-                <div className="bg-white border-4 border-black p-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="text-3xl font-black text-black">{filteredProducts.filter(p => p.new).length}</div>
-                  <div className="text-sm font-bold text-gray-600">New Arrivals</div>
-              </div>
-                <div className="bg-white border-4 border-black p-4 rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                  <div className="text-3xl font-black text-black">{filteredProducts.filter(p => p.bestSeller).length}</div>
-                  <div className="text-sm font-bold text-gray-600">Best Sellers</div>
-            </div>
-        </div>
-
-              {/* Quick Filter Pills */}
-              <div className="flex flex-wrap gap-3">
-                      <button
-                  onClick={() => setSortBy("newest")}
-                  className="px-6 py-3 bg-black text-white border-4 border-black rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
-                >
-                  New Arrivals
-                      </button>
-                      <button 
-                  onClick={() => setSortBy("bestsellers")}
-                  className="px-6 py-3 bg-white text-black border-4 border-black rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
-                >
-                  Best Sellers
-                      </button>
-                      <button 
-                  onClick={() => setPriceRange([0, 10000])}
-                  className="px-6 py-3 bg-lime-400 text-black border-4 border-black rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
-                >
-                  All Prices
-                      </button>
-                  </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8">
+                <div className="bg-white border-3 sm:border-4 border-black p-2.5 sm:p-4 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="text-xl xs:text-2xl sm:text-3xl font-black text-black">{filteredProducts.length}</div>
+                  <div className="text-[10px] xs:text-xs sm:text-sm font-bold text-gray-600">Products</div>
+                </div>
+                <div className="bg-white border-3 sm:border-4 border-black p-2.5 sm:p-4 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="text-xl xs:text-2xl sm:text-3xl font-black text-black">{filteredProducts.filter(p => p.discount && p.discount > 0).length}</div>
+                  <div className="text-[10px] xs:text-xs sm:text-sm font-bold text-gray-600">On Sale</div>
+                </div>
+                <div className="bg-white border-3 sm:border-4 border-black p-2.5 sm:p-4 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="text-xl xs:text-2xl sm:text-3xl font-black text-black">{filteredProducts.filter(p => p.new).length}</div>
+                  <div className="text-[10px] xs:text-xs sm:text-sm font-bold text-gray-600">New Arrivals</div>
+                </div>
+                <div className="bg-white border-3 sm:border-4 border-black p-2.5 sm:p-4 rounded-xl shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                  <div className="text-xl xs:text-2xl sm:text-3xl font-black text-black">{filteredProducts.filter(p => p.bestSeller).length}</div>
+                  <div className="text-[10px] xs:text-xs sm:text-sm font-bold text-gray-600">Best Sellers</div>
                 </div>
               </div>
+
+              {/* Quick Filter Pills */}
+              <div className="flex flex-wrap gap-2 sm:gap-3">
+                <button
+                  onClick={() => setSortBy("newest")}
+                  className="px-3 xs:px-4 sm:px-6 py-1.5 xs:py-2 sm:py-3 bg-black text-white border-2 sm:border-4 border-black rounded-full font-bold text-xs sm:text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                >
+                  New Arrivals
+                </button>
+                <button 
+                  onClick={() => setSortBy("bestsellers")}
+                  className="px-3 xs:px-4 sm:px-6 py-1.5 xs:py-2 sm:py-3 bg-white text-black border-2 sm:border-4 border-black rounded-full font-bold text-xs sm:text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                >
+                  Best Sellers
+                </button>
+                <button 
+                  onClick={() => setPriceRange([0, 10000])}
+                  className="px-3 xs:px-4 sm:px-6 py-1.5 xs:py-2 sm:py-3 bg-lime-400 text-black border-2 sm:border-4 border-black rounded-full font-bold text-xs sm:text-base shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
+                >
+                  All Prices
+                </button>
               </div>
+            </div>
+          </div>
+        </div>
 
         {/* Main Content */}
-        <main className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
-            {/* Left Column */}
-            <div className="md:col-span-1 space-y-8">
+        <main className="container mx-auto px-2.5 xs:px-4 sm:px-6 py-6 sm:py-8">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 sm:gap-8 items-start">
+            {/* Left Column - Side Navbar with Independent Scroll */}
+            <div className="md:col-span-1 md:sticky md:top-24 md:max-h-[calc(100vh-7rem)] md:overflow-y-auto space-y-6 sm:space-y-8 pr-1">
               {/* Filters Section */}
-              <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-6">
+              <div className="bg-white border-3 sm:border-4 border-black rounded-xl sm:rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-3.5 xs:p-5 sm:p-6">
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="font-bold text-lg">Filter by</h2>
                   <Button
@@ -800,122 +811,17 @@ export default function CategoryPageClient({
                 </div>
               </div>
 
-              {/* Smart Features Section */}
-              <div className="space-y-4">
-                {/* Style DNA Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <Wand2 className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Style DNA</h2>
-                      <p className="text-xs text-gray-600">Find your perfect match</p>
-                    </div>
-                  </div>
-                  <Button
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={() => setShowStyleDNA(true)}
-                  >
-                    Discover
-                  </Button>
-                </div>
-
-                {/* Smart Size Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Smart Size</h2>
-                      <p className="text-xs text-gray-600">Perfect fit guarantee</p>
-                    </div>
-                  </div>
-                  <Button
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={() => setShowFitPredictor(true)}
-                  >
-                    Analyze
-                  </Button>
-                </div>
-
-                {/* Style Matchmaker Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <Sparkles className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Style Match</h2>
-                      <p className="text-xs text-gray-600">Match your wardrobe</p>
-                    </div>
-                  </div>
-                  <Button
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={() => setShowStyleMatchmaker(true)}
-                  >
-                    Match
-                  </Button>
-                </div>
-
-                {/* Style Confidence Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <Eye className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Confidence</h2>
-                      <p className="text-xs text-gray-600">See it on you</p>
-                    </div>
-                  </div>
-                  <Button
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={() => setShowStyleConfidence(true)}
-                  >
-                    Build
-                  </Button>
-                </div>
-
-                {/* Smart Size Recommendations Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Smart Size</h2>
-                      <p className="text-xs text-gray-600">Based on similar customers</p>
-                    </div>
-                  </div>
-                  <Button
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={analyzeSizeRecommendations}
-                  >
-                    Get Recommendations
-                  </Button>
-                </div>
-
-                {/* Smart Bundle Suggestions Card */}
-                <div className="bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-4">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-lime-400 border-2 border-black rounded-full flex items-center justify-center">
-                      <Plus className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-base font-black">Complete Look</h2>
-                      <p className="text-xs text-gray-600">Perfect pairings</p>
-                    </div>
-                  </div>
-                  <Button 
-                    className="w-full bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all text-sm py-1"
-                    onClick={() => paginatedProducts.length > 0 && analyzeBundleSuggestions(paginatedProducts[0])}
-                    disabled={paginatedProducts.length === 0}
-                  >
-                    View Suggestions
-                  </Button>
-                </div>
+              {/* ARCHIVED: Smart Features Cards (archived in ArchivedSmartFeatureCards, preserved, not deleted) */}
+              <div className="hidden">
+                <ArchivedSmartFeatureCards
+                  onShowStyleDNA={() => setShowStyleDNA(true)}
+                  onShowFitPredictor={() => setShowFitPredictor(true)}
+                  onShowStyleMatchmaker={() => setShowStyleMatchmaker(true)}
+                  onShowStyleConfidence={() => setShowStyleConfidence(true)}
+                  onAnalyzeSizeRecommendations={analyzeSizeRecommendations}
+                  onAnalyzeBundleSuggestions={() => paginatedProducts.length > 0 && analyzeBundleSuggestions(paginatedProducts[0])}
+                  hasProducts={paginatedProducts.length > 0}
+                />
               </div>
             </div>
 
@@ -987,33 +893,35 @@ export default function CategoryPageClient({
                     return (
                     <div
                       key={product.id}
-                      className="bg-white border-4 border-black rounded-2xl shadow p-2 flex flex-col relative group transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none min-h-0 w-[375px] h-[470px]"
+                      className="bg-white border-3 sm:border-4 border-black rounded-xl sm:rounded-2xl shadow p-2 sm:p-2.5 flex flex-col relative group transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none min-h-0 w-full max-w-full h-auto"
                     >
                       {/* Product Image Container */}
-                      <div className="relative aspect-[4/5] w-full mb-2 rounded-xl overflow-hidden border-2 border-black min-h-0 h-[380px]">
+                      <div className="relative aspect-[4/5] w-full mb-2 rounded-lg sm:rounded-xl overflow-hidden border-2 border-black min-h-0 h-[240px] xs:h-[280px] sm:h-[340px] md:h-[380px]">
                         {/* Main Image */}
-                                                <img
-                          src={product.images[0]}
-                          alt={product.name}
-                          loading="lazy"
-                          className={cn(
-                            "object-cover w-full h-full transition-transform duration-300",
-                            hasAltImage ? "group-hover:opacity-0" : ""
-                          )}
-                        />
-                        {/* Alt Image */}
-                        {hasAltImage && (
+                        <Link href={`/products/${product.id}`} className="block w-full h-full">
                           <img
-                            src={product.images[1]}
-                            alt={product.name + ' alt'}
+                            src={product.images[0]}
+                            alt={product.name}
                             loading="lazy"
-                            className="object-cover w-full h-full absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            className={cn(
+                              "object-cover w-full h-full transition-transform duration-300",
+                              hasAltImage ? "group-hover:opacity-0" : ""
+                            )}
                           />
-                        )}
+                          {/* Alt Image */}
+                          {hasAltImage && (
+                            <img
+                              src={product.images[1]}
+                              alt={product.name + ' alt'}
+                              loading="lazy"
+                              className="object-cover w-full h-full absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                            />
+                          )}
+                        </Link>
 
                         {/* Wishlist Button */}
-          <button
-            className={cn(
+                        <button
+                          className={cn(
                             "absolute top-2 right-2 z-10 p-1 rounded-full border-2 border-black bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all hover:bg-lime-100",
                             wishlist.includes(product.id) ? "text-red-500" : "text-gray-400"
                           )}
@@ -1025,7 +933,7 @@ export default function CategoryPageClient({
                             fill={wishlist.includes(product.id) ? "#ef4444" : "none"}
                             strokeWidth={2.5}
                           />
-          </button>
+                        </button>
 
                         {/* Sale Badge */}
                         {product.discount && (
@@ -1048,8 +956,8 @@ export default function CategoryPageClient({
                             onClick={() => handleQuickView(product)}
                           >
                             Quick View
-                </Button>
-              </div>
+                          </Button>
+                        </div>
 
                         {/* Size & Color Swatches */}
                         <div className="absolute bottom-2 left-0 right-0 flex justify-between items-center px-2 z-10">
@@ -1059,20 +967,22 @@ export default function CategoryPageClient({
                                 {size}
                               </span>
                             ))}
-              </div>
+                          </div>
                           <div className="flex gap-1">
                             {product.colors && product.colors.map((color: string) => (
                               <span key={color} className="w-4 h-4 rounded-full border-2 border-black" style={{ background: color }}></span>
                             ))}
-                    </div>
-                  </div>
-                </div>
+                          </div>
+                        </div>
+                      </div>
 
                       {/* Product Info & Actions */}
                       <div className="flex-1 flex flex-col justify-between">
                         {/* Product Name & Price */}
                         <div className="text-center mb-2">
-                          <h3 className="font-bold text-sm">{product.name}</h3>
+                          <Link href={`/products/${product.id}`} className="hover:text-amber-600 transition-colors">
+                            <h3 className="font-bold text-sm hover:underline">{product.name}</h3>
+                          </Link>
                           <div className="flex justify-center items-center gap-1">
                             {product.discount ? (
                               <>
@@ -1082,36 +992,36 @@ export default function CategoryPageClient({
                             ) : (
                               <span className="font-bold text-sm">{formatPrice(product.price)}</span>
                             )}
-                  </div>
-                </div>
+                          </div>
+                        </div>
 
                         {/* Action Buttons */}
-                        <div className="flex gap-2">
-                <Button
+                        <div className="flex flex-col xs:flex-row gap-1.5 sm:gap-2">
+                          <Button
                             variant="outline"
-                            className="flex-1 h-8 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-100 hover:shadow-none text-xs"
-                  onClick={() => {
+                            className="flex-1 h-8 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-100 hover:shadow-none text-[11px] xs:text-xs"
+                            onClick={() => {
                               setSelectedProduct(product);
                               setShowSizeCalculator(true);
                             }}
                           >
-                            <Ruler className="w-4 h-4 mr-1" />
+                            <Ruler className="w-3.5 h-3.5 mr-1" />
                             Size Guide
-                </Button>
-                <Button
+                          </Button>
+                          <Button
                             variant="outline"
-                            className="flex-1 h-8 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-100 hover:shadow-none text-xs"
+                            className="flex-1 h-8 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-100 hover:shadow-none text-[11px] xs:text-xs"
                             onClick={() => {
                               setSelectedProductForStyle(product);
                               setShowStyleDNA(true);
                             }}
                           >
-                            <Wand2 className="w-4 h-4 mr-1" />
+                            <Wand2 className="w-3.5 h-3.5 mr-1" />
                             Style Match
-                </Button>
-              </div>
-            </div>
-          </div>
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   );
                 })
               ) : (
@@ -1147,51 +1057,51 @@ export default function CategoryPageClient({
 
       {/* Size Recommendations Modal */}
       <Dialog open={showSizeRecommendations} onOpenChange={setShowSizeRecommendations}>
-        <DialogContent className="max-w-2xl">
-              <div className="p-6">
-            <h2 className="text-2xl font-black mb-4">Smart Size Recommendations</h2>
+        <DialogContent className="w-[94vw] max-w-2xl max-h-[85vh] overflow-y-auto p-3.5 xs:p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black mb-3 sm:mb-4">Smart Size Recommendations</h2>
             {sizeRecommendations ? (
-                  <div className="space-y-6">
-                <div className="bg-lime-50 border-2 border-black rounded-xl p-4">
-                  <h3 className="font-bold text-lg mb-2">Recommended Size: {sizeRecommendations.recommendedSize}</h3>
-                  <p className="text-sm text-gray-600">Based on {sizeRecommendations.confidence}% confidence from similar customers</p>
-                          </div>
-                          <div>
-                  <h3 className="font-bold text-lg mb-3">Similar Customers Also Bought:</h3>
-                  <div className="space-y-3">
+              <div className="space-y-4 sm:space-y-6">
+                <div className="bg-lime-50 border-2 border-black rounded-xl p-3 sm:p-4">
+                  <h3 className="font-bold text-base sm:text-lg mb-1 sm:mb-2">Recommended Size: {sizeRecommendations.recommendedSize}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600">Based on {sizeRecommendations.confidence}% confidence from similar customers</p>
+                </div>
+                <div>
+                  <h3 className="font-bold text-base sm:text-lg mb-2 sm:mb-3">Similar Customers Also Bought:</h3>
+                  <div className="space-y-2 sm:space-y-3">
                     {sizeRecommendations.similarCustomers.map((customer, idx) => (
-                      <div key={idx} className="flex items-center justify-between bg-white border-2 border-black rounded-lg p-3">
+                      <div key={idx} className="flex items-center justify-between bg-white border-2 border-black rounded-lg p-2.5 sm:p-3">
                         <div>
-                          <p className="font-bold">{customer.product}</p>
-                          <p className="text-sm text-gray-600">Size: {customer.size}</p>
+                          <p className="font-bold text-xs sm:text-sm">{customer.product}</p>
+                          <p className="text-xs text-gray-600">Size: {customer.size}</p>
                         </div>
                         <div className="flex items-center gap-1">
                           {Array.from({ length: customer.rating }).map((_, i) => (
-                            <span key={i} className="text-yellow-400">★</span>
+                            <span key={i} className="text-yellow-400 text-xs sm:text-sm">★</span>
                           ))}
-                            </div>
-                            </div>
+                        </div>
+                      </div>
                     ))}
-                            </div>
-                            </div>
-                          </div>
+                  </div>
+                </div>
+              </div>
             ) : (
               <div className="flex items-center justify-center py-8">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black"></div>
-                        </div>
+              </div>
             )}
-                      </div>
+          </div>
         </DialogContent>
       </Dialog>
 
       {/* Bundle Suggestions Modal */}
       <Dialog open={showBundleSuggestions} onOpenChange={setShowBundleSuggestions}>
-        <DialogContent className="max-w-4xl">
-          <div className="p-6">
-            <h2 className="text-2xl font-black mb-4">Complete Your Look</h2>
+        <DialogContent className="w-[94vw] max-w-4xl max-h-[85vh] overflow-y-auto p-3.5 xs:p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black mb-3 sm:mb-4">Complete Your Look</h2>
             {bundleSuggestions ? (
-                  <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="space-y-4 sm:space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                   {bundleSuggestions.suggestions.map((suggestion, idx) => (
                     <div key={idx} className="bg-white border-2 border-black rounded-xl overflow-hidden">
                       <div className="aspect-square relative">
@@ -1202,41 +1112,41 @@ export default function CategoryPageClient({
                         />
                         <div className="absolute top-2 right-2 bg-lime-400 text-black font-bold px-2 py-1 rounded-full border-2 border-black text-xs">
                           {suggestion.compatibility}% Match
-                            </div>
+                        </div>
                       </div>
-                      <div className="p-4">
-                        <h3 className="font-bold text-lg mb-1">{suggestion.product.name}</h3>
-                        <p className="text-sm text-gray-600 mb-2">{suggestion.reason}</p>
-                              <div className="flex items-center justify-between">
-                          <span className="font-bold">{formatPrice(suggestion.product.price)}</span>
+                      <div className="p-3 sm:p-4">
+                        <h3 className="font-bold text-base sm:text-lg mb-1">{suggestion.product.name}</h3>
+                        <p className="text-xs sm:text-sm text-gray-600 mb-2">{suggestion.reason}</p>
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-xs sm:text-sm">{formatPrice(suggestion.product.price)}</span>
                           <Button
-                            className="bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-400 hover:text-black hover:shadow-none"
+                            className="bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-400 hover:text-black hover:shadow-none text-xs px-2.5 py-1"
                             onClick={() => addToCart(suggestion.product)}
                           >
                             Add to Cart
                           </Button>
-                              </div>
-                            </div>
-                          </div>
-                        ))}
+                        </div>
                       </div>
                     </div>
+                  ))}
+                </div>
+              </div>
             ) : (
               <div className="flex items-center justify-center py-8">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-black"></div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
         </DialogContent>
       </Dialog>
 
       {/* Quick View Modal */}
       <Dialog open={!!quickViewProduct} onOpenChange={() => setQuickViewProduct(null)}>
-        <DialogContent className="max-w-6xl p-0 h-[90vh] flex flex-col">
+        <DialogContent className="w-[95vw] max-w-6xl p-0 h-[90vh] max-h-[90vh] flex flex-col overflow-hidden">
           {quickViewProduct && (
             <div className="flex-1 overflow-hidden flex flex-col md:flex-row">
               {/* Left Column - Images */}
-              <div className="w-full md:w-1/2 p-6 border-r-4 border-black overflow-y-auto">
+              <div className="w-full md:w-1/2 p-3 sm:p-6 border-b-4 md:border-b-0 md:border-r-4 border-black overflow-y-auto">
                 <div className="sticky top-0">
                   <div className="relative aspect-square w-full rounded-xl overflow-hidden border-4 border-black mb-4 group">
                     {/* Main Image with Zoom */}
@@ -1379,27 +1289,50 @@ export default function CategoryPageClient({
                   {/* Size Selection */}
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <label className="font-bold">Size</label>
-                  <button 
-                        className="text-sm text-lime-600 font-bold hover:underline"
-                        onClick={() => {
-                          setSelectedProduct(quickViewProduct);
-                          setShowSizeCalculator(true);
-                        }}
-                      >
-                        Size Guide
-                  </button>
-                </div>
+                      <label className="font-bold text-xs sm:text-sm">
+                        Size ({quickViewGender === 'men' ? 'Male Sizing' : 'Female Sizing'})
+                      </label>
+                      <div className="inline-flex rounded border-2 border-black p-0.5 bg-gray-100 text-xs font-bold">
+                        <button
+                          type="button"
+                          onClick={() => { setQuickViewGender('men'); setQuickViewSize(''); }}
+                          className={cn("px-2 py-0.5 rounded transition-all", quickViewGender === 'men' ? "bg-black text-white" : "hover:text-black")}
+                        >
+                          Male Fit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => { setQuickViewGender('women'); setQuickViewSize(''); }}
+                          className={cn("px-2 py-0.5 rounded transition-all", quickViewGender === 'women' ? "bg-black text-white" : "hover:text-black")}
+                        >
+                          Female Fit
+                        </button>
+                      </div>
+                    </div>
                     <div className="flex flex-wrap gap-2">
-                      {quickViewProduct.sizes.map((size: string) => (
+                      {((quickViewProduct.genderSizes 
+                        ? (quickViewGender === 'men' ? quickViewProduct.genderSizes.men : quickViewProduct.genderSizes.women)
+                        : quickViewProduct.sizes) || []).map((size: string) => (
                         <button
                           key={size}
-                          className="px-4 py-2 border-2 border-black rounded-lg font-bold hover:bg-lime-100 transition-colors"
+                          type="button"
+                          onClick={() => setQuickViewSize(size)}
+                          className={cn(
+                            "px-3 py-1.5 border-2 border-black rounded-lg font-bold text-xs transition-all",
+                            quickViewSize === size 
+                              ? "bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]" 
+                              : "bg-white hover:bg-lime-100 shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]"
+                          )}
                         >
                           {size}
                         </button>
                       ))}
                     </div>
+                    {quickViewSize && (
+                      <p className="mt-1 text-xs text-black/70">
+                        Selected: <span className="font-bold text-black">{quickViewSize} ({quickViewGender === 'men' ? 'Male Fit' : 'Female Fit'})</span>
+                      </p>
+                    )}
                   </div>
 
                   {/* Color Selection */}
@@ -1426,7 +1359,18 @@ export default function CategoryPageClient({
                               </div>
                       <Button
                         className="flex-1 bg-black text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-lime-400 hover:text-black hover:shadow-none"
-                        onClick={() => addToCart(quickViewProduct)}
+                        onClick={() => {
+                          const chosenSize = quickViewSize 
+                            ? `${quickViewSize} (${quickViewGender === 'men' ? 'Male Fit' : 'Female Fit'})` 
+                            : (quickViewProduct.sizes[0] || 'M');
+                          addItem({
+                            product: quickViewProduct,
+                            quantity: 1,
+                            size: chosenSize,
+                            color: quickViewProduct.colors && quickViewProduct.colors.length > 0 ? quickViewProduct.colors[0] : '',
+                          });
+                          setQuickViewProduct(null);
+                        }}
                       >
                         Add to Cart
                       </Button>
@@ -1505,7 +1449,7 @@ export default function CategoryPageClient({
                         onClick={() => {
                           navigator.share({
                             title: quickViewProduct.name,
-                            text: `Check out this ${quickViewProduct.name} on Velin Casuals!`,
+                            text: `Check out this ${quickViewProduct.name} on Esharo!`,
                             url: window.location.href,
                           });
                         }}
@@ -1544,7 +1488,7 @@ export default function CategoryPageClient({
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Truck className="w-5 h-5" />
-                      <span>Free shipping over $85</span>
+                      <span>Free shipping over ₹1,999</span>
     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <RefreshCw className="w-5 h-5" />
@@ -1564,33 +1508,33 @@ export default function CategoryPageClient({
 
       {/* Style DNA Modal */}
       <Dialog open={showStyleDNA} onOpenChange={setShowStyleDNA}>
-        <DialogContent className="max-w-4xl">
-          <div className="p-6">
-            <h2 className="text-2xl font-black mb-4">Style DNA Analysis</h2>
+        <DialogContent className="w-[94vw] max-w-4xl max-h-[85vh] overflow-y-auto p-3.5 xs:p-5 sm:p-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black mb-3 sm:mb-4">Style DNA Analysis</h2>
             {selectedProductForStyle && (
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {/* Product Preview */}
-                <div className="flex gap-6">
-                  <div className="w-1/3">
+                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
+                  <div className="w-full sm:w-1/3 max-w-[200px] mx-auto sm:max-w-none">
                     <img
                       src={selectedProductForStyle.images[0]}
                       alt={selectedProductForStyle.name}
-                      className="w-full aspect-square object-cover rounded-xl border-4 border-black"
+                      className="w-full aspect-square object-cover rounded-xl border-3 sm:border-4 border-black"
                     />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold mb-2">{selectedProductForStyle.name}</h3>
-                    <p className="text-gray-600 mb-4">
+                    <h3 className="text-lg sm:text-xl font-bold mb-1 sm:mb-2">{selectedProductForStyle.name}</h3>
+                    <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4">
                       Let's analyze how this piece fits into your style profile and find perfect matches.
                     </p>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-lime-50 border-2 border-black rounded-xl p-4">
-                        <h4 className="font-bold mb-2">Style Match Score</h4>
-                        <div className="text-3xl font-black text-lime-600">85%</div>
+                    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                      <div className="bg-lime-50 border-2 border-black rounded-xl p-3 sm:p-4">
+                        <h4 className="font-bold text-xs sm:text-sm mb-1 sm:mb-2">Style Match Score</h4>
+                        <div className="text-2xl sm:text-3xl font-black text-lime-600">85%</div>
                       </div>
-                      <div className="bg-lime-50 border-2 border-black rounded-xl p-4">
-                        <h4 className="font-bold mb-2">Versatility Score</h4>
-                        <div className="text-3xl font-black text-lime-600">92%</div>
+                      <div className="bg-lime-50 border-2 border-black rounded-xl p-3 sm:p-4">
+                        <h4 className="font-bold text-xs sm:text-sm mb-1 sm:mb-2">Versatility Score</h4>
+                        <div className="text-2xl sm:text-3xl font-black text-lime-600">92%</div>
                       </div>
                     </div>
                   </div>

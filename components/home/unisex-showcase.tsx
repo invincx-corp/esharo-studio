@@ -29,6 +29,14 @@ const unisexItems = [
 
 export default function UnisexShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -54,6 +62,15 @@ export default function UnisexShowcase() {
     const isPrev2 = index === (currentIndex - 2 + unisexItems.length) % unisexItems.length;
     const isPrev3 = index === (currentIndex - 3 + unisexItems.length) % unisexItems.length;
 
+    const baseH = isMobile ? '280px' : '400px';
+    const next1H = isMobile ? '250px' : '340px';
+    const next2H = isMobile ? '230px' : '300px';
+    const next3H = isMobile ? '210px' : '260px';
+
+    const offsetX1 = isMobile ? 20 : 60;
+    const offsetX2 = isMobile ? 35 : 90;
+    const offsetX3 = isMobile ? 50 : 120;
+
     if (isActive) {
       return {
         scale: 1,
@@ -62,77 +79,77 @@ export default function UnisexShowcase() {
         x: 0,
         zIndex: 50,
         opacity: 1,
-        height: '400px'
+        height: baseH
       };
     } else if (isNext) {
       return {
-        scale: 0.85,
+        scale: 0.88,
         rotate: 3,
-        y: 20,
-        x: 60,
+        y: 15,
+        x: offsetX1,
         zIndex: 40,
         opacity: 0.9,
-        height: '340px'
+        height: next1H
       };
     } else if (isNext2) {
       return {
-        scale: 0.75,
+        scale: 0.78,
         rotate: 6,
-        y: 30,
-        x: 90,
+        y: 25,
+        x: offsetX2,
         zIndex: 30,
         opacity: 0.8,
-        height: '300px'
+        height: next2H
       };
     } else if (isNext3) {
       return {
-        scale: 0.65,
+        scale: 0.68,
         rotate: 9,
-        y: 40,
-        x: 120,
+        y: 35,
+        x: offsetX3,
         zIndex: 20,
         opacity: 0.7,
-        height: '260px'
+        height: next3H
       };
     } else if (isPrev) {
       return {
-        scale: 0.85,
+        scale: 0.88,
         rotate: -3,
-        y: 20,
-        x: -60,
+        y: 15,
+        x: -offsetX1,
         zIndex: 40,
         opacity: 0.9,
-        height: '340px'
+        height: next1H
       };
     } else if (isPrev2) {
       return {
-        scale: 0.75,
+        scale: 0.78,
         rotate: -6,
-        y: 30,
-        x: -90,
+        y: 25,
+        x: -offsetX2,
         zIndex: 30,
         opacity: 0.8,
-        height: '300px'
+        height: next2H
       };
     } else if (isPrev3) {
       return {
-        scale: 0.65,
+        scale: 0.68,
         rotate: -9,
-        y: 40,
-        x: -120,
+        y: 35,
+        x: -offsetX3,
         zIndex: 20,
         opacity: 0.7,
-        height: '260px'
+        height: next3H
       };
     } else {
       return {
-        scale: 0.65,
+        scale: 0.68,
         rotate: 0,
-        y: 40,
+        y: 35,
         x: 0,
         zIndex: 10,
         opacity: 0.6,
-        height: '260px'
+        height: next3H
       };
     }
   };
@@ -144,7 +161,7 @@ export default function UnisexShowcase() {
           {/* Left Side: Stacked Cards Carousel */}
           <div className="w-full lg:w-1/2 relative">
             <div className="relative w-full max-w-[600px] h-[350px] sm:h-[400px] md:h-[450px] mx-auto lg:mx-0 lg:ml-12 lg:mr-8" style={{ isolation: 'isolate' }}>
-              <AnimatePresence mode="wait">
+              <AnimatePresence>
                 {unisexItems.map((item, index) => {
                   const style = getCardStyle(index);
                   
@@ -170,7 +187,7 @@ export default function UnisexShowcase() {
                       }}
                     >
                       {/* Card background effect */}
-                      <div className="absolute inset-0 bg-[#FF5A5F]/10"></div>
+                      <div className="absolute inset-0 bg-[#FFD93D]/10"></div>
                       <div className="relative w-full h-full">
                         <Image
                           src={item.image}
@@ -194,8 +211,8 @@ export default function UnisexShowcase() {
                     key={index}
                     className={`h-2 sm:h-3 w-2 sm:w-3 border-2 border-black transition-all duration-300 ${
                       index === currentIndex 
-                        ? 'bg-[#FF5A5F] scale-125' 
-                        : 'bg-white hover:bg-[#FF5A5F]/50'
+                        ? 'bg-[#FFD93D] scale-125' 
+                        : 'bg-white hover:bg-[#FFD93D]/50'
                     }`}
                   />
                 ))}
@@ -208,8 +225,8 @@ export default function UnisexShowcase() {
             <div className="max-w-xl mx-auto lg:mx-0 lg:mr-12 xl:mr-20">
               {/* Icon and Badge */}
               <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
-                <Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-[#FF5A5F]" />
-                <span className="bg-[#FF5A5F] text-white text-xs sm:text-sm font-black px-4 sm:px-6 py-1.5 sm:py-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                <Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-[#FFD93D]" />
+                <span className="bg-[#FFD93D] text-black text-xs sm:text-sm font-black px-4 sm:px-6 py-1.5 sm:py-2 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                   INCLUSIVE STYLE
                 </span>
               </div>
@@ -228,7 +245,7 @@ export default function UnisexShowcase() {
               {/* CTA Button */}
               <Button 
                 onClick={scrollToFeatured}
-                className="bg-[#FF5A5F] text-white font-black px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-all"
+                className="bg-[#FFD93D] text-black font-black px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none transition-all"
               >
                 <span className="flex items-center">
                   Explore Collection

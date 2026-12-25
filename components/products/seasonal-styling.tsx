@@ -67,21 +67,21 @@ export default function SeasonalStyling({ productId }: SeasonalStylingProps) {
   const productImages = seasonalStylingImages[productId] || seasonalStylingImages.default;
 
   return (
-    <section className="mt-16 md:mt-24 bg-white">
-      <div className="mb-8">
-        <h2 className="text-2xl md:text-3xl font-playfair font-bold">Seasonal Styling</h2>
-        <p className="mt-2 text-muted-foreground">
+    <section className="mt-8 sm:mt-16 md:mt-24 bg-white p-3.5 xs:p-5 sm:p-8 rounded-xl sm:rounded-lg border-3 sm:border-4 border-black shadow-[4px_4px_0_0_#000] sm:shadow-[8px_8px_0_0_#000]">
+      <div className="mb-4 sm:mb-8">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-playfair font-bold">Seasonal Styling</h2>
+        <p className="mt-1 sm:mt-2 text-xs sm:text-sm text-muted-foreground">
           See how this item adapts to different seasons while maintaining comfort and style.
         </p>
       </div>
       
       <Tabs defaultValue="spring">
-        <TabsList className="grid grid-cols-4 mb-8">
+        <TabsList className="grid grid-cols-2 xs:grid-cols-4 h-auto gap-1 mb-4 sm:mb-8 bg-gray-100 p-1 rounded-lg">
           {seasons.map((season) => (
             <TabsTrigger 
               key={season.value} 
               value={season.value}
-              className={season.textColor}
+              className={`text-xs sm:text-sm py-1.5 font-bold data-[state=active]:bg-[#FFD93D] data-[state=active]:text-black ${season.textColor}`}
             >
               {season.name}
             </TabsTrigger>
@@ -90,8 +90,8 @@ export default function SeasonalStyling({ productId }: SeasonalStylingProps) {
         
         {seasons.map((season) => (
           <TabsContent key={season.value} value={season.value}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="relative aspect-square rounded-lg overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
+              <div className="relative aspect-square rounded-lg overflow-hidden border-2 border-black">
                 <Image
                   src={productImages[season.value]}
                   alt={`${season.name} styling`}
@@ -99,29 +99,29 @@ export default function SeasonalStyling({ productId }: SeasonalStylingProps) {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-primary text-black">
+                <div className="absolute top-2.5 sm:top-4 left-2.5 sm:left-4">
+                  <Badge className="bg-primary text-black text-xs">
                     {season.name}
                   </Badge>
                 </div>
               </div>
               
               <div className="flex flex-col justify-center">
-                <div className="p-6 rounded-lg bg-white">
-                  <h3 className="text-xl font-playfair font-semibold mb-4 text-black">
+                <div className="p-3.5 sm:p-6 rounded-lg bg-white">
+                  <h3 className="text-lg sm:text-xl font-playfair font-semibold mb-2 sm:mb-4 text-black">
                     {season.name} Styling Tips
                   </h3>
                   
-                  <ul className="space-y-3">
+                  <ul className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
                     {seasonalTips[season.value].map((tip, index) => (
                       <li key={index} className="flex items-start">
-                        <span className="inline-block w-2 h-2 rounded-full mt-1.5 mr-2 bg-primary" />
-                        <span className="text-black">{tip}</span>
+                        <span className="inline-block w-1.5 h-1.5 rounded-full mt-1.5 mr-2 bg-primary flex-shrink-0" />
+                        <span className="text-black leading-relaxed">{tip}</span>
                       </li>
                     ))}
                   </ul>
                   
-                  <p className="mt-4 italic text-black">
+                  <p className="mt-3 sm:mt-4 italic text-xs sm:text-sm text-black">
                     "{season.description}"
                   </p>
                 </div>

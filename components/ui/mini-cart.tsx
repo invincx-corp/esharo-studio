@@ -63,7 +63,7 @@ export default function MiniCart({ isOpen, onClose }: MiniCartProps) {
     <div className="fixed inset-0 z-50 bg-black/20" onClick={onClose}>
       <div 
         ref={cartRef}
-        className="absolute top-20 right-4 w-80 max-h-[32rem] bg-white border-4 border-black rounded-2xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col"
+        className="absolute top-20 right-2 sm:right-4 w-[calc(100vw-16px)] max-w-xs sm:w-80 max-h-[32rem] bg-white border-4 border-black rounded-2xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] sm:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-4 border-b-2 border-black bg-[#FFE5D4]">

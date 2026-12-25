@@ -317,7 +317,7 @@ export default function ProductGrid({ products, allProducts }: ProductGridProps)
                   <div className="space-y-4">
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <Truck className="w-5 h-5" />
-                      <span>Free shipping over $85</span>
+                      <span>Free shipping over ₹1,999</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-600">
                       <RefreshCw className="w-5 h-5" />
@@ -339,7 +339,7 @@ export default function ProductGrid({ products, allProducts }: ProductGridProps)
                         onClick={() => {
                           navigator.share({
                             title: quickViewProduct.name,
-                            text: `Check out this ${quickViewProduct.name} on Velin Casuals!`,
+                            text: `Check out this ${quickViewProduct.name} on Esharo!`,
                             url: window.location.href,
                           });
                         }}

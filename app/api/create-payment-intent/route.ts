@@ -14,11 +14,11 @@ export async function POST(request: Request) {
     // Create a PaymentIntent with the order amount and currency
     const paymentIntent = await stripe.paymentIntents.create({
       amount,
-      currency: 'usd',
+      currency: 'inr',
       automatic_payment_methods: {
         enabled: true,
       },
-      description: 'Velin Casuals order',
+      description: 'Esharo order',
       receipt_email: email,
       shipping: shippingDetails,
       metadata: {

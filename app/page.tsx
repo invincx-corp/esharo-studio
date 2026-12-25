@@ -1,7 +1,7 @@
 import HeroSection from '@/components/home/hero-section';
 import FeaturedCollection from '@/components/home/featured-collection';
 import UnisexShowcase from '@/components/home/unisex-showcase';
-import WhyVelin from '@/components/home/why-velin';
+import WhyEsharo from '@/components/home/why-esharo';
 import CustomizationSection from '@/components/home/customization-section';
 import SectionBanner from '@/components/home/section-banner';
 import SortByCategory from '@/components/home/sort-by-category';
@@ -27,7 +27,7 @@ export default function Home() {
       <UnisexShowcase />
       <SortByCategory />
       <CustomizationSection />
-      <WhyVelin />
+      <WhyEsharo />
       <LifestyleSection />
       <FeaturedCollection />
       <SectionBanner items={[

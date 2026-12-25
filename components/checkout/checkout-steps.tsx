@@ -15,7 +15,7 @@ const steps = [
 
 export function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
   return (
-    <div className="flex items-center justify-center w-full my-8">
+    <div className="flex items-center justify-center w-full my-4 sm:my-8 px-1">
       <ol className="flex items-center w-full">
         {steps.map((step, i) => {
           const isCompleted = currentStep > step.id;
@@ -26,18 +26,18 @@ export function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
               "flex items-center",
               i < steps.length - 1 ? "w-full" : ""
             )}>
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center flex-shrink-0">
                 <div className={cn(
-                  "flex items-center justify-center w-8 h-8 rounded-full transition-colors border",
+                  "flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full transition-colors border",
                   isCompleted ? "bg-primary border-primary" : 
                   isCurrent ? "bg-primary text-primary-foreground border-primary" : 
                   "bg-background border-border"
                 )}>
                   {isCompleted ? (
-                    <CheckCircle className="w-5 h-5 text-primary-foreground" />
+                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-primary-foreground" />
                   ) : (
                     <span className={cn(
-                      "text-sm font-medium",
+                      "text-xs sm:text-sm font-medium",
                       isCurrent ? "text-primary-foreground" : "text-muted-foreground"
                     )}>
                       {step.id}
@@ -45,8 +45,8 @@ export function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
                   )}
                 </div>
                 <span className={cn(
-                  "text-sm mt-1",
-                  isCurrent ? "font-medium" : "text-muted-foreground"
+                  "text-[10px] xs:text-xs sm:text-sm mt-1 text-center font-bold",
+                  isCurrent ? "text-black" : "text-muted-foreground"
                 )}>
                   {step.name}
                 </span>
@@ -54,7 +54,7 @@ export function CheckoutSteps({ currentStep }: CheckoutStepsProps) {
               
               {i < steps.length - 1 && (
                 <div className={cn(
-                  "w-full h-px mx-4",
+                  "w-full h-px mx-1 xs:mx-2 sm:mx-4",
                   currentStep > i + 1 ? "bg-primary" : "bg-border"
                 )}></div>
               )}

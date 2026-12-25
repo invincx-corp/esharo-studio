@@ -3,7 +3,7 @@ import jwt from 'jsonwebtoken';
 import { Database, User } from './database';
 
 // JWT secret (in production, use environment variable)
-const JWT_SECRET = process.env.JWT_SECRET || 'velin-casuals-secret-key-2025';
+const JWT_SECRET = process.env.JWT_SECRET || 'esharo-secret-key-2025';
 
 export interface AuthResult {
   success: boolean;
